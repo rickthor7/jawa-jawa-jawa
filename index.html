@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jawaaaaaaaaa</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f5f5f5;
+        }
+        .player-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 350px;
+            text-align: center;
+        }
+        .player-title {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .audio-player {
+            width: 100%;
+            margin-top: 10px;
+        }
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        .control-btn {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            margin: 0 5px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .control-btn:hover {
+            background-color: #45a049;
+        }
+        .status {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="player-container">
+        <h2 class="player-title">Musik Jawa</h2>
+        <audio id="audioPlayer" class="audio-player" autoplay loop>
+            <source src="https://mi.soundinstants.com/media/sounds/jawa-jawa.mp3" type="audio/mpeg">
+            Browser Anda tidak mendukung elemen audio.
+        </audio>
+        <div class="controls">
+            <button id="playBtn" class="control-btn">Putar</button>
+            <button id="pauseBtn" class="control-btn">Jeda</button>
+            <button id="muteBtn" class="control-btn">Bisu</button>
+        </div>
+        <div class="status" id="status">Status: Memutar...</div>
+    </div>
+    
+    <div class="notification" id="notification">
+        Browser mungkin memblokir pemutaran otomatis. Klik tombol Putar untuk memulai.
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const audioPlayer = document.getElementById('audioPlayer');
+            const playBtn = document.getElementById('playBtn');
+            const pauseBtn = document.getElementById('pauseBtn');
+            const muteBtn = document.getElementById('muteBtn');
+            const status = document.getElementById('status');
+            const notification = document.getElementById('notification');
+            
+            // Cek apakah audio berhasil diputar otomatis
+            let playPromise = audioPlayer.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    // Autoplay berhasil
+                    status.textContent = "Status: Memutar otomatis...";
+                })
+                .catch(error => {
+                    // Autoplay diblokir
+                    status.textContent = "Status: Dijeda (klik Putar untuk memulai)";
+                    notification.style.display = "block";
+                    
+                    // Sembunyikan notifikasi setelah 5 detik
+                    setTimeout(() => {
+                        notification.style.display = "none";
+                    }, 5000);
+                });
+            }
+            
+            // Event listener untuk tombol putar
+            playBtn.addEventListener('click', function() {
+                audioPlayer.play();
+                status.textContent = "Status: Memutar...";
+            });
+            
+            // Event listener untuk tombol jeda
+            pauseBtn.addEventListener('click', function() {
+                audioPlayer.pause();
+                status.textContent = "Status: Dijeda";
+            });
+            
+            // Event listener untuk tombol bisu
+            muteBtn.addEventListener('click', function() {
+                audioPlayer.muted = !audioPlayer.muted;
+                muteBtn.textContent = audioPlayer.muted ? "Suara" : "Bisu";
+                status.textContent = audioPlayer.muted ? "Status: Bisu" : "Status: Memutar...";
+            });
+            
+            // Update status saat audio selesai
+            audioPlayer.addEventListener('ended', function() {
+                status.textContent = "Status: Selesai";
+            });
+        });
+    </script>
+</body>
+</html>
